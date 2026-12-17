@@ -37,8 +37,10 @@ RUN rm -rf native/dist && native/packaging/linux/build-deb.sh
 FROM node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
 # ffmpeg (ships ffprobe) powers video thumbnails + duration extraction at upload.
 # Without it videos still upload and play, but arrive with no thumbnail or duration.
+# Linko: wget lets the Coolify health check (GET /api/status inside the container) run; without curl
+# or wget every Coolify deploy is marked unhealthy and rolled back.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get install -y --no-install-recommends ffmpeg wget \
     && rm -rf /var/lib/apt/lists/*
 ENV NODE_ENV=production
 # The image is for running your own server: self-hosted mode (the first account needs the one-time
